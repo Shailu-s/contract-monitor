@@ -1,0 +1,26 @@
+# Binaries
+bin/
+*.exe
+
+# Config with secrets (keep config.example)
+configs/config.yaml
+configs/*.local.yaml
+*.local.yaml
+.env
+.env.local
+
+# DB (dev)
+*.db
+*.db-journal
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Test
+coverage.out
+*.test
+
+# Other projects in workspace
+wallet-monitor/
