@@ -1,0 +1,35 @@
+# Contract Change Monitor — example config
+# Copy to config.yaml and set RPC URLs via env (see README).
+# Example: export ETHEREUM_RPC_URL=... POLYGON_RPC_URL=...
+
+server:
+  http_addr: ":8085"
+  shutdown_timeout: 30s
+
+database:
+  driver: sqlite3
+  dsn: "./data/monitor.db"
+
+# Chains to index (Ethereum + Polygon)
+chains:
+  - chain_id: 1
+    name: ethereum
+    rpc_url: "${ETHEREUM_RPC_URL}"
+    start_block: 0  # set to recent block (e.g. 21600000) for faster first sync
+  - chain_id: 137
+    name: polygon
+    rpc_url: "${POLYGON_RPC_URL}"
+    start_block: 0
+
+# Indexer
+indexer:
+  poll_interval: 12s
+  batch_size: 2000
+  delivery_workers: 4
+  webhook_timeout: 15s
+  webhook_max_retries: 3
+
+# Logging
+log:
+  level: info
+  format: json
